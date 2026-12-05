@@ -3,7 +3,7 @@ import os
 import base64
 import re
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -13,17 +13,30 @@ from flask_cors import CORS
 load_dotenv()
 
 app = Flask(__name__)
-CORS(
-    app,
-    resources={
-        r"/api/*": {
-            "origins": [
-                "http://localhost:8000",
-                "http://127.0.0.1:8000"
-            ]
-        }
-    }
-)
+# Serve BlindPath AI frontend
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+@app.route("/")
+def serve_frontend():
+    return send_from_directory(PROJECT_ROOT, "index.html")
+
+@app.route("/css/<path:filename>")
+def serve_css(filename):
+    return send_from_directory(
+        os.path.join(PROJECT_ROOT, "css"),
+        filename
+    )
+
+@app.route("/js/<path:filename>")
+def serve_javascript(filename):
+    return send_from_directory(
+        os.path.join(PROJECT_ROOT, "js"),
+        filename
+    )
+
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 API_KEY = os.getenv("GEMINI_API_KEY")
@@ -148,7 +161,7 @@ def file_too_large(error):
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
         debug=False
-    )
+)
