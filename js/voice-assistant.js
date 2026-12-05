@@ -55,10 +55,10 @@ if (!bpSpeechRecognition) {
         ) {
             console.log("Voice intent: TURN_OFF_ASSISTANT");
 
-            bpStopVoiceAssistant();
+            bpStopVoiceAssistantWithConfirmation();
 
-            bpVoiceAssistantButton.disabled = false;
-            bpStopVoiceAssistantButton.disabled = true;
+                bpVoiceAssistantButton.disabled = false;
+                bpStopVoiceAssistantButton.disabled = true;
 
             return;
         }
@@ -144,6 +144,7 @@ if (!bpSpeechRecognition) {
 }
 
 // Start voice assistant
+// Start voice assistant
 function bpStartVoiceAssistant() {
 
     if (!bpSpeechRecognition) {
@@ -157,7 +158,11 @@ function bpStartVoiceAssistant() {
     bpVoiceAssistantActive = true;
 
     bpVoiceAssistantStatus.textContent =
-        "Starting voice assistant...";
+        "Blind Path is activated.";
+
+    bpSpeakAssistantResponse(
+        "Blind Path is activated."
+    );
 
     bpListenForCommand();
 }
@@ -208,6 +213,16 @@ function bpStopVoiceAssistant() {
         "Voice assistant stopped.";
 }
 
+// Stop voice assistant with spoken confirmation
+async function bpStopVoiceAssistantWithConfirmation() {
+
+    await bpSpeakAssistantResponse(
+        "Blind Path is deactivated."
+    );
+
+    bpStopVoiceAssistant();
+}
+
 // Voice assistant button controls
 const bpStopVoiceAssistantButton =
     document.getElementById("stopVoiceAssistantButton");
@@ -234,15 +249,85 @@ bpStopVoiceAssistantButton.addEventListener("click", () => {
 async function bpProcessVoiceCommand(command) {
 
     const text = command.toLowerCase().trim();
-        // Enable spoken scene descriptions
+
+        // Turn camera ON using voice commands
+        if (
+            text.includes("turn on camera") ||
+            text.includes("start camera") ||
+            text.includes("camera on")
+        ) {
+            const video = document.getElementById("cameraFeed");
+
+            if (video.srcObject) {
+                await bpSpeakAssistantResponse(
+                    "The camera is already on."
+                );
+                return;
+            }
+
+            bpVoiceAssistantStatus.textContent =
+                "Starting camera...";
+
+            const started = await bpActivateCamera();
+
+            const response = started
+                ? "Camera is now on. Object detection has started."
+                : "I couldn't start the camera. Please check camera permissions.";
+
+            bpVoiceAssistantStatus.textContent = response;
+            await bpSpeakAssistantResponse(response);
+
+            return;
+        }
+
+        // Turn camera OFF using voice commands
+        if (
+            text.includes("turn off camera") ||
+            text.includes("stop camera") ||
+            text.includes("camera off")
+        ) {
+            bpDeactivateCamera();
+
+            const response = "Camera is now off. ";
+
+            bpVoiceAssistantStatus.textContent = response;
+            await bpSpeakAssistantResponse(response);
+
+            return;
+        }
+
+        // Check camera status
+        if (
+            text.includes("camera status") ||
+            text.includes("is camera on") ||
+            text.includes("is the camera on")
+        ) {
+            const video = document.getElementById("cameraFeed");
+            const cameraIsOn = !!video.srcObject;
+
+            const response = cameraIsOn
+                ? "The camera is currently on."
+                : "The camera is currently off.";
+
+            bpVoiceAssistantStatus.textContent = response;
+            await bpSpeakAssistantResponse(response);
+
+            return;
+        }
+
+       // Enable spoken scene descriptions
         if (
             text.includes("turn on voice") ||
             text.includes("enable voice assistance") ||
             text.includes("voice on")
         ) {
             bpSetVoiceEnabled(true);
-            bpVoiceAssistantStatus.textContent =
-                "Voice output enabled.";
+
+            const response = "voice assistance is activated.";
+
+            bpVoiceAssistantStatus.textContent = response;
+            await bpSpeakAssistantResponse(response);
+
             return;
         }
 
@@ -252,12 +337,19 @@ async function bpProcessVoiceCommand(command) {
             text.includes("disable voice assistance") ||
             text.includes("voice off")
         ) {
+            const response = "voice assistance is deactivated.";
+
+            // Speak before disabling voice output.
+            await bpSpeakAssistantResponse(response);
+
             bpSetVoiceEnabled(false);
+
             bpVoiceAssistantStatus.textContent =
-                "Voice output disabled. Voice commands are still active.";
+                "voice assistance is deactivated. Voice commands are still active.";
+
             return;
         }
-        
+
         // Continue OCR reading from the last completed section
         if (
             text.includes("continue reading") ||
