@@ -45,6 +45,24 @@ if (!bpSpeechRecognition) {
 
         console.log("Voice command:", command);
 
+       // Turn off voice assistant using a voice command
+        if (
+            text.includes("turn off blind path") ||
+            text.includes("stop blind path") ||
+            text.includes("deactivate blind path") ||
+            text.includes("blindpath stop") ||
+            text.includes("blind path stop")
+        ) {
+            console.log("Voice intent: TURN_OFF_ASSISTANT");
+
+            bpStopVoiceAssistant();
+
+            bpVoiceAssistantButton.disabled = false;
+            bpStopVoiceAssistantButton.disabled = true;
+
+            return;
+        }
+
        // Handle stop commands at any time
         if (
             text.includes("stop reading") ||
@@ -216,17 +234,41 @@ bpStopVoiceAssistantButton.addEventListener("click", () => {
 async function bpProcessVoiceCommand(command) {
 
     const text = command.toLowerCase().trim();
-        // Continue OCR reading from the last completed section
-    if (
-        text.includes("continue reading") ||
-        text.includes("resume reading")
-    ) {
-        if (typeof bpContinueRecognizedText === "function") {
-            bpVoiceAssistantStatus.textContent = "Continuing reading...";
-            await bpContinueRecognizedText();
+        // Enable spoken scene descriptions
+        if (
+            text.includes("turn on voice") ||
+            text.includes("enable voice assistance") ||
+            text.includes("voice on")
+        ) {
+            bpSetVoiceEnabled(true);
+            bpVoiceAssistantStatus.textContent =
+                "Voice output enabled.";
+            return;
         }
-        return;
-    }
+
+        // Disable spoken scene descriptions
+        if (
+            text.includes("turn off voice") ||
+            text.includes("disable voice assistance") ||
+            text.includes("voice off")
+        ) {
+            bpSetVoiceEnabled(false);
+            bpVoiceAssistantStatus.textContent =
+                "Voice output disabled. Voice commands are still active.";
+            return;
+        }
+        
+        // Continue OCR reading from the last completed section
+        if (
+            text.includes("continue reading") ||
+            text.includes("resume reading")
+        ) {
+            if (typeof bpContinueRecognizedText === "function") {
+                bpVoiceAssistantStatus.textContent = "Continuing reading...";
+                await bpContinueRecognizedText();
+            }
+            return;
+        }
 
     // Restart OCR reading from the beginning
     if (

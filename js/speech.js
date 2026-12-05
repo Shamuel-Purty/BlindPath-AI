@@ -19,9 +19,9 @@ const bpVoiceStatus =
     document.getElementById("voiceStatus");
 
 // Enable or disable voice output.
-bpVoiceToggleButton.addEventListener("click", () => {
+function bpSetVoiceEnabled(enabled) {
 
-    bpVoiceEnabled = !bpVoiceEnabled;
+    bpVoiceEnabled = enabled;
 
     if (bpVoiceEnabled) {
 
@@ -40,6 +40,11 @@ bpVoiceToggleButton.addEventListener("click", () => {
 
         window.speechSynthesis.cancel();
     }
+}
+
+// Handle manual Voice On/Off button clicks.
+bpVoiceToggleButton.addEventListener("click", () => {
+    bpSetVoiceEnabled(!bpVoiceEnabled);
 });
 
 // Speak a scene description.
