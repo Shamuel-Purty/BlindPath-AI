@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="BlindPath AI - Visual assistance through sound">
+
+    <title>BlindPath AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="app-container">
+
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">◉</span>
+                <div>
+                    <h1>BlindPath AI</h1>
+                    <p>See the world through sound</p>
+                </div>
+            </div>
+            <span class="status" id="cameraStatus">Camera Off</span>
+        </header>
+
+        <section class="camera-section">
+            <div class="camera-frame">
+                <video id="cameraFeed" autoplay playsinline muted></video>
+                <canvas id="detectionCanvas"></canvas>
+
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <span class="camera-icon">◎</span>
+                    <h2>Your world, made audible.</h2>
+                    <p>Activate your camera to begin.</p>
+                </div>
+            </div>
+
+            <p class="camera-message" id="cameraMessage"
+               role="status" aria-live="polite">
+                Camera is currently inactive.
+            </p>
+
+            
+           
+        <div class="ai-results" aria-live="polite">
+
+            <h3>AI Vision Results</h3>
+
+            <p id="aiStatus">AI model not loaded.</p>
+
+            <div class="scene-description">
+                <h4>What I can see</h4>
+                <p id="sceneDescription">
+                    Start the camera to analyze your surroundings.
+                </p>
+            </div>
+
+            <!-- Voice Assistance -->
+            <div class="voice-controls">
+
+                <h4>Voice Assistance</h4>
+
+                <button type="button" id="voiceToggle">
+                    Voice: Off
+                </button>
+
+                <div class="speech-speed">
+
+                    <label for="speechRate">
+                        Speech Speed
+                    </label>
+
+                    <input
+                        type="range"
+                        id="speechRate"
+                        min="0.7"
+                        max="1.3"
+                        step="0.1"
+                        value="1"
+                    />
+
+                    <span>Normal</span>
+
+                </div>
+
+                <p id="voiceStatus" aria-live="polite">
+                    Voice assistance is disabled.
+                </p>
+
+            </div>
+
+            <h4 class="detection-heading">Detected Objects</h4>
+
+            <ul id="detectionList"></ul>
+
+            <!-- OCR Text Reader -->
+            <div class="ocr-panel">
+
+                <h4>Text Reader</h4>
+
+                <p id="ocrStatus" role="status" aria-live="polite">
+                    Start the camera and select Read Text to scan printed text.
+                </p>
+
+                <div class="ocr-result">
+                    <p id="ocrText">
+                        Recognized text will appear here.
+                    </p>
+                </div>
+
+                <div class="ocr-controls">
+                    <button type="button" id="readAloudBtn" disabled>
+                        Read Aloud
+                    </button>
+
+                    <button type="button" id="stopReadingBtn" disabled>
+                        Stop Reading
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        </section>
+
+
+        <section class="controls">
+            <button id="startCamera" class="primary-btn">
+                Start Camera
+            </button>
+
+            <button id="stopCamera" class="secondary-btn" disabled>
+                Stop Camera
+            </button>
+        </section>
+
+
+        <!-- BlindPath AI Voice Assistant -->
+        <section class="voice-assistant-panel" aria-label="Voice assistant">
+
+            <h2>BlindPath Voice Assistant</h2>
+
+            <p id="voiceAssistantStatus" role="status" aria-live="polite">
+                Voice assistant is currently off.
+            </p>
+
+            <div class="voice-assistant-controls">
+
+                <button
+                    type="button"
+                    id="voiceAssistantButton"
+                    aria-label="Start voice assistant"
+                >
+                    🎙️ Start Voice Assistant
+                </button>
+
+                <button
+                    type="button"
+                    id="stopVoiceAssistantButton"
+                    aria-label="Stop voice assistant"
+                    disabled
+                >
+                    Stop Listening
+                </button>
+
+            </div>
+
+        </section>
+
+       
+        <section class="features">
+            <h2>Visual Assistance</h2>
+
+            <div class="feature-grid">
+
+                <button class="feature-card" id="describeSceneBtn" type="button">
+                    <span>◉</span>
+                    <strong>Describe Scene</strong>
+                    <small>Available</small>
+                </button>
+
+                <button class="feature-card" id="findObjectBtn" type="button">
+                    <span>⌕</span>
+                    <strong>Find Object</strong>
+                    <small>Available</small>
+                </button>
+
+                <button class="feature-card" id="readTextBtn" type="button">
+                    <span>▤</span>
+                    <strong>Read Text</strong>
+                    <small>Available</small>
+                </button>
+
+               <button class="feature-card" id="askVisionBtn" type="button">
+                    <span>◖</span>
+                    <strong>Ask Vision</strong>
+                    <small>Available</small>
+                </button>
+
+            </div>
+            <!-- Ask Vision Panel -->
+            <div class="ask-vision-panel" id="askVisionPanel">
+
+                <h3>Ask BlindPath AI</h3>
+
+                <p>
+                    Capture your surroundings and ask a question.
+                </p>
+
+                <div class="voice-input-container">
+                    <textarea
+                        id="visionQuestion"
+                        placeholder="Type or speak your question..."
+                        rows="3"
+                        maxlength="1000"
+                    ></textarea>
+
+                    <button type="button" id="startVoiceInput">
+                        🎙️ Speak
+                    </button>
+                </div>
+
+                <p id="voiceInputStatus" role="status" aria-live="polite">
+                    Press Speak to ask your question using your voice.
+                </p>
+
+                <button type="button" id="askVisionSubmit">
+                    Capture & Ask
+                </button>
+
+                <p id="askVisionStatus" role="status" aria-live="polite">
+                    Start your camera to use Ask Vision.
+                </p>
+
+                <div class="vision-answer" id="visionAnswer">
+                    Your AI answer will appear here.
+                </div>
+
+                <div class="vision-voice-controls">
+                    <button type="button" id="visionReadAloud" disabled>
+                        Read Aloud
+                    </button>
+
+                    <button type="button" id="visionStopReading" disabled>
+                        Stop Reading
+                    </button>
+                </div>
+
+            </div>
+            <!-- Find Object Panel -->
+            <div class="find-object-panel" id="findObjectPanel">
+
+                <h3>Find an Object</h3>
+
+                <p>
+                    Tell BlindPath AI what you are looking for.
+                </p>
+
+                <div class="find-object-input">
+                    <input
+                        type="text"
+                        id="targetObject"
+                        placeholder="Example: bottle, chair, phone..."
+                        autocomplete="off"
+                    >
+
+                    <button type="button" id="startFindingBtn">
+                        Find Object
+                    </button>
+                </div>
+
+                <p id="findObjectStatus" role="status" aria-live="polite">
+                    Enter an object name to begin searching.
+                </p>
+
+                <button
+                    type="button"
+                    id="stopFindingBtn"
+                    disabled
+                >
+                    Stop Searching
+                </button>
+
+            </div>
+          </section>
+
+
+        <footer>
+            <p>BlindPath AI · Assistive Vision Prototype</p>
+        </footer>
+
+    </main>
+
+    <!-- TensorFlow.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<!-- COCO-SSD Object Detection -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+<!-- Tesseract.js OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- BlindPath modules -->
+<script src="js/camera.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/find-object.js"></script>
+<script src="js/ocr.js"></script>
+<script src="js/ask-vision.js"></script>
+<script src="js/voice-assistant.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

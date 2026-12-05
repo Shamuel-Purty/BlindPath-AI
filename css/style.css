@@ -1,0 +1,756 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: min(100% - 32px, 760px);
+    margin: auto;
+    padding: 25px 0;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 36px;
+    color: #55d6be;
+}
+
+.brand h1 {
+    font-size: 23px;
+}
+
+.brand p {
+    color: #a8b4c5;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.status {
+    font-size: 12px;
+    background: #29364a;
+    padding: 9px 12px;
+    border-radius: 20px;
+}
+
+.camera-frame {
+    height: 340px;
+    background: #1b293d;
+    border: 1px solid #34445b;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+}
+
+.camera-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.camera-icon {
+    font-size: 55px;
+    color: #55d6be;
+    margin-bottom: 15px;
+}
+
+.camera-placeholder p {
+    color: #a8b4c5;
+    margin-top: 10px;
+}
+
+.camera-message {
+    color: #a8b4c5;
+    text-align: center;
+    font-size: 14px;
+    margin: 15px 0;
+    min-height: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.primary-btn,
+.secondary-btn {
+    flex: 1;
+    min-height: 55px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #55d6be;
+    color: #10221f;
+}
+
+.secondary-btn {
+    background: #29364a;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.features h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.feature-card {
+    background: #1b293d;
+    border: 1px solid #34445b;
+    border-radius: 13px;
+    padding: 20px 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 120px;
+}
+
+.feature-card span {
+    color: #55d6be;
+    font-size: 27px;
+}
+
+.feature-card small {
+    color: #a8b4c5;
+}
+
+footer {
+    text-align: center;
+    color: #8794a7;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (max-width: 480px) {
+    .camera-frame {
+        height: 300px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+}
+.camera-frame {
+    position: relative;
+}
+
+.camera-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#detectionCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+.ai-results {
+    background: #1b293d;
+    border: 1px solid #34445b;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+.ai-results h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#aiStatus {
+    color: #55d6be;
+    font-size: 14px;
+}
+
+#detectionList {
+    margin: 10px 0 0 20px;
+    color: #d5dfeb;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.scene-description {
+    background: #24364d;
+    border-left: 4px solid #55d6be;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 14px;
+}
+
+.scene-description h4,
+.detection-heading {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+#sceneDescription {
+    color: #e0eaf4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.detection-heading {
+    margin-top: 18px;
+}
+
+#detectionList li {
+    margin-bottom: 5px;
+}
+
+#detectionCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* =================================
+   BlindPath Voice Controls
+================================= */
+
+.voice-controls {
+    margin-top: 16px;
+    padding: 15px;
+    background: #24364d;
+    border-radius: 10px;
+}
+
+.voice-controls h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#voiceToggle {
+    background: #55d6be;
+    color: #10221f;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#voiceToggle:hover {
+    opacity: 0.9;
+}
+
+.speech-speed {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    color: #dce6f2;
+    font-size: 13px;
+}
+
+#speechRate {
+    accent-color: #55d6be;
+    flex: 1;
+    min-width: 100px;
+}
+
+#voiceStatus {
+    color: #55d6be;
+    font-size: 12px;
+    margin-top: 12px;
+}
+/* ==========================================
+   OCR TEXT READER
+========================================== */
+
+.ocr-panel {
+    margin-top: 24px;
+    padding: 20px;
+    background: #172337;
+    border: 1px solid #2c3e55;
+    border-radius: 14px;
+}
+
+.ocr-panel h4 {
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+#ocrStatus {
+    color: #a9b8ca;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.ocr-result {
+    min-height: 100px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #101827;
+    border: 1px solid #34465e;
+    border-radius: 10px;
+}
+
+#ocrText {
+    color: #e5edf7;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ocr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.ocr-controls button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#readAloudBtn {
+    background: #2563eb;
+    color: white;
+}
+
+#stopReadingBtn {
+    background: #475569;
+    color: white;
+}
+
+.ocr-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .ocr-controls button {
+        flex: 1;
+    }
+}
+/* ==========================================
+   FIND OBJECT
+========================================== */
+
+.find-object-panel {
+    display: none;
+    margin-top: 24px;
+    padding: 20px;
+    background: #172337;
+    border: 1px solid #2c3e55;
+    border-radius: 14px;
+}
+
+.find-object-panel.active {
+    display: block;
+}
+
+.find-object-panel h3 {
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.find-object-panel > p {
+    color: #a9b8ca;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.find-object-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#targetObject {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #34465e;
+    border-radius: 8px;
+    background: #101827;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+#targetObject::placeholder {
+    color: #8999ad;
+}
+
+#startFindingBtn,
+#stopFindingBtn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#startFindingBtn {
+    background: #2563eb;
+}
+
+#stopFindingBtn {
+    background: #475569;
+    margin-top: 10px;
+}
+
+#startFindingBtn:disabled,
+#stopFindingBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#findObjectStatus {
+    margin-top: 15px;
+    color: #55D6BE;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .find-object-input {
+        flex-direction: column;
+    }
+
+    #startFindingBtn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ASK VISION
+========================================== */
+
+.ask-vision-panel {
+    display: none;
+    margin-top: 24px;
+    padding: 20px;
+    background: #172337;
+    border: 1px solid #2c3e55;
+    border-radius: 14px;
+}
+
+.ask-vision-panel.active {
+    display: block;
+}
+
+.ask-vision-panel h3 {
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.ask-vision-panel > p {
+    color: #a9b8ca;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+#visionQuestion {
+    width: 100%;
+    padding: 13px;
+    resize: vertical;
+    border: 1px solid #34465e;
+    border-radius: 8px;
+    background: #101827;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#visionQuestion::placeholder {
+    color: #8999ad;
+}
+
+#askVisionSubmit,
+#visionReadAloud,
+#visionStopReading {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#askVisionSubmit {
+    background: #2563eb;
+}
+
+.vision-answer {
+    margin-top: 16px;
+    padding: 16px;
+    min-height: 90px;
+    max-height: 250px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #e2e8f0;
+    background: #101827;
+    border: 1px solid #34465e;
+    border-radius: 8px;
+}
+
+.vision-voice-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#visionReadAloud {
+    background: #16836f;
+}
+
+#visionStopReading {
+    background: #475569;
+}
+
+#askVisionSubmit:disabled,
+#visionReadAloud:disabled,
+#visionStopReading:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#askVisionStatus {
+    margin-top: 12px;
+    color: #55D6BE;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .ask-vision-panel {
+        padding: 15px;
+    }
+
+    .vision-voice-controls button {
+        flex: 1;
+    }
+
+    #askVisionSubmit {
+        width: 100%;
+    }
+}
+
+/* =================================
+   BLINDPATH VOICE ASSISTANT
+================================= */
+
+.voice-assistant-panel {
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid #34445c;
+    border-radius: 18px;
+    background: #19283d;
+    text-align: center;
+}
+
+.voice-assistant-panel h2 {
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+#voiceAssistantStatus {
+    min-height: 24px;
+    margin: 12px 0 20px;
+    color: #c5d3e5;
+    font-size: 15px;
+}
+
+.voice-assistant-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#voiceAssistantButton,
+#stopVoiceAssistantButton {
+    min-height: 54px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#voiceAssistantButton {
+    background: #53d6bd;
+    color: #102331;
+}
+
+#stopVoiceAssistantButton {
+    background: #dc626d;
+    color: #ffffff;
+}
+
+#voiceAssistantButton:hover,
+#stopVoiceAssistantButton:hover {
+    transform: translateY(-2px);
+}
+
+#voiceAssistantButton:focus-visible,
+#stopVoiceAssistantButton:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+#voiceAssistantButton:disabled,
+#stopVoiceAssistantButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .voice-assistant-controls {
+        flex-direction: column;
+    }
+
+    #voiceAssistantButton,
+    #stopVoiceAssistantButton {
+        width: 100%;
+    }
+}
+
+/* BLINDPATH VOICE ASSISTANT */
+
+.voice-assistant-panel {
+    display: block;
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid #34445c;
+    border-radius: 18px;
+    background: #19283d;
+    text-align: center;
+}
+
+.voice-assistant-panel h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+#voiceAssistantStatus {
+    color: #c5d3e5;
+    min-height: 24px;
+    margin: 12px 0 20px;
+}
+
+.voice-assistant-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#voiceAssistantButton,
+#stopVoiceAssistantButton {
+    min-height: 54px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#voiceAssistantButton {
+    background: #53d6bd;
+    color: #102331;
+}
+
+#stopVoiceAssistantButton {
+    background: #dc626d;
+    color: white;
+}
+
+#voiceAssistantButton:disabled,
+#stopVoiceAssistantButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .voice-assistant-controls {
+        flex-direction: column;
+    }
+
+    #voiceAssistantButton,
+    #stopVoiceAssistantButton {
+        width: 100%;
+    }
+}
